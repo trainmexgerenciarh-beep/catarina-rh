@@ -37,6 +37,3 @@ externalPort = 80
 [userenv]
 
 [userenv.development]
-WHATSAPP_OUTBOUND_ALLOWLIST = "527713918950"
-WHATSAPP_OUTBOUND_APPROVED = "true"
-WHATSAPP_WEBHOOK_REPLY_ENABLED = "true"
