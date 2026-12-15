@@ -8,7 +8,7 @@ ChatGPT/Trainmex validan, aceptan y autorizan; Replit programa y prueba.
 
 ## Prueba WhatsApp con integración conectada — 15 de diciembre de 2026
 
-**CONEXIÓN LISTA / WEBHOOK DE MUESTRA 200 / RESPUESTA REAL AÚN PENDIENTE / SALIDA OFF.**
+**VM PUBLICADA / CALLBACK DE META PENDIENTE / RESPUESTA REAL PENDIENTE / SALIDA OFF.**
 
 - Trainmex conectó la integración WhatsApp Business de Replit. El transporte de
   salida de la app usa `@replit/connectors-sdk`; el conector inyecta la
@@ -31,11 +31,17 @@ ChatGPT/Trainmex validan, aceptan y autorizan; Replit programa y prueba.
 - Validación de código tras cambiar el transporte: `test:outbound` 6 grupos,
   `test:preactivation` 13, `test:webhook:e2e` 6, `test:integral` 12,
   `check` 0 errores/avisos y `build` PASS.
-- El app sigue sin publicar y las instrucciones vigentes de Meta indican que el
-  webhook de desarrollo recibe pruebas del panel, no mensajes reales. No pedir
-  otra respuesta a la plantilla todavía. Primero publicar el app y actualizar el
-  callback de Meta a la URL pública; después, con la autorización de prueba ya
-  concedida, habilitar una sola respuesta en producción y apagarla enseguida.
+- El app quedó publicado como VM, con build exitoso y acceso público. La raíz
+  respondió HTTP 200; el webhook devolvió 403 ante un verify token deliberadamente
+  inválido, confirmando que la ruta responde. Los cuatro Secrets requeridos están
+  presentes en producción; no se leyeron sus valores.
+- La URL verificada es `https://catarina-rh.replit.app`. Actualizar en Meta el
+  callback a `https://catarina-rh.replit.app/api/whatsapp/webhook`, conservar el
+  verify token guardado en Replit Secrets y confirmar que `messages` siga
+  suscrito. No se ha recibido una entrada real ni enviado una respuesta de Catarina.
+- Los tres controles de salida permanecen ausentes en desarrollo y producción.
+  Tras verificar el callback de Meta, se habilitará solo la respuesta de prueba
+  ya autorizada y se apagarán los controles inmediatamente después.
 
 ## Cierre de WhatsApp bidireccional — 20 de noviembre de 2026
 

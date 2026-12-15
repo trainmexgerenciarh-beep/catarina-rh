@@ -2,7 +2,7 @@
 
 Fecha: 15 de diciembre de 2026
 
-Estado: **conector listo; una respuesta real de Catarina todavía no se ha enviado**.
+Estado: **VM publicada; callback de Meta pendiente; salida de Catarina apagada**.
 
 ## Resultado
 
@@ -21,6 +21,12 @@ Estado: **conector listo; una respuesta real de Catarina todavía no se ha envia
   teléfono elegido; aún no se ha recibido una respuesta a esa plantilla.
 - Se retiraron las variables temporales de salida de desarrollo y se confirmó
   que también están ausentes en producción. Catarina permanece con salida OFF.
+- El app quedó publicado como VM con build exitoso y visibilidad pública. La raíz
+  respondió HTTP 200. La ruta del webhook respondió 403 a un verify token
+  deliberadamente inválido, el resultado esperado. Los Secrets de producción
+  requeridos están presentes; no se expusieron sus valores.
+- URL publicada verificada: `https://catarina-rh.replit.app`. Meta aún debe
+  actualizar su callback de desarrollo a la ruta publicada.
 
 ## Verificaciones
 
@@ -29,22 +35,23 @@ Estado: **conector listo; una respuesta real de Catarina todavía no se ha envia
 | Conector WhatsApp Business | GET de teléfono de prueba PASS; el token no se leyó |
 | Callback desde Meta | POST de muestra firmado, HTTP 200 |
 | Remitente de muestra | Denegado; sin gestión ni envío |
-| Entrada real de WhatsApp | No observada en el servidor de desarrollo |
+| Entrada real de WhatsApp | Pendiente; Meta aún apunta al callback de desarrollo |
 | Mensaje enviado por Catarina | Ninguno |
 | `test:outbound` | PASS, 6 grupos; solo solicitudes simuladas |
 | `test:preactivation` | PASS, 13 grupos |
 | `test:webhook:e2e` | PASS, 6 grupos; HMAC y SQL simulados |
 | `test:integral` | PASS, 12 grupos |
 | `check` / `build` | PASS, 0 errores y 0 avisos / PASS |
-| Neon, Secrets y despliegue | Sin escrituras, cambios ni publicación |
+| Neon y Secrets | Sin escrituras ni cambios |
+| Publicación | VM, build exitoso, ruta pública comprobada |
 
 ## Siguiente paso controlado
 
-El app sigue sin publicar. La nota vigente de Meta indica que el callback de
-desarrollo recibe pruebas del panel, no mensajes reales. No se debe pedir otra
-respuesta a la plantilla todavía. Primero se publica el app y se actualiza el
-callback de Meta a la URL pública. Después se verifica una entrada real y, con
-la autorización de una respuesta ya concedida, se habilita temporalmente el
+Meta todavía apunta al callback de desarrollo. Actualiza la URL a
+`https://catarina-rh.replit.app/api/whatsapp/webhook`, conserva el verify token
+guardado en Replit Secrets y confirma `messages`. No compartas ese token en chat.
+Después de que Meta confirme la configuración, se verifica una entrada real y,
+con la autorización de una respuesta ya concedida, se habilita temporalmente el
 envío para ese destino; los controles se apagan inmediatamente después. Una
 aceptación HTTP de Meta no prueba que el teléfono haya recibido el mensaje.
 

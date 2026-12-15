@@ -15,7 +15,8 @@ sincronizar manualmente; no hay vigilancia automática.
 El acceso administrativo está configurado y el propietario ya inició sesión.
 La **Política de Vacaciones** está activa para respuestas a colaboradores; la
 política de permisos/licencias sigue en borrador tras fallar su primera
-validación. WhatsApp saliente sigue deshabilitado y la app no se ha publicado.
+validación. Catarina está publicada como VM; el callback de Meta aún debe
+actualizarse y WhatsApp saliente permanece deshabilitado.
 
 ## Entrega vigente — Directorio y Sheets de prueba
 
@@ -255,14 +256,19 @@ esquema/contexto actual de 14 tablas descrito arriba.
   pero todavía no se ha respondido a esa plantilla. Los interruptores
   temporales se retiraron y se confirmó la salida AUSENTE en desarrollo y
   producción.
+- Se publicó como VM con build exitoso y visibilidad pública. La URL responde
+  HTTP 200; el endpoint del webhook también es alcanzable. El 403 obtenido con
+  un token deliberadamente inválido es el rechazo esperado. Los cuatro Secrets
+  de producción necesarios están presentes; ningún valor se leyó.
 - Se ejecutaron `test:outbound` (6 grupos), `test:preactivation` (13),
   `test:webhook:e2e` (6), `test:integral` (12), `check` (0 errores/avisos) y
-  `build`. Sin SQL de escritura, cambios de Secrets ni publicación. La lectura
-  Meta fue solo GET; no se envió mensaje desde Catarina.
-- El envío real sigue apagado. No respondas todavía a la plantilla: el app no
-  está publicado y Meta solo ha entregado la prueba del panel al entorno de
-  desarrollo. Primero se publica y se actualiza el callback de Meta a la URL
-  pública; después se realiza una sola respuesta controlada y se vuelve a apagar.
+  `build`. Sin SQL de escritura ni cambios de Secrets. La lectura Meta fue solo
+  GET; no se envió mensaje desde Catarina.
+- El envío real sigue apagado. Actualiza el callback de Meta a
+  `https://catarina-rh.replit.app/api/whatsapp/webhook` y verifica `messages`.
+  No compartas aquí el verify token: usa el ya guardado en Replit Secrets.
+  Después de que Meta confirme el callback, seguimos con una entrada real y la
+  respuesta única autorizada.
 - [Informe de la prueba WhatsApp del 15 de diciembre](docs/HITOS/CATARINA_WHATSAPP_PRUEBA_2026-12-15.md).
 
 ## Antecedente 02-C3 — integración real controlada, webhook aún simulado entonces
