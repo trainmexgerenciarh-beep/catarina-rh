@@ -40,16 +40,18 @@ const old={...process.env};
 try{
   process.env.WHATSAPP_OUTBOUND_APPROVED="true";
   process.env.WHATSAPP_OUTBOUND_ALLOWLIST="000000000000001";
-  process.env.WHATSAPP_ACCESS_TOKEN="SYNTHETIC-token";
   process.env.WHATSAPP_PHONE_NUMBER_ID="123456";
-  let calls=0,requestBody;
-  const request=async(_url,init)=>{calls++;requestBody=JSON.parse(init.body);
+  let calls=0,requestBody,requestUrl,requestHeaders;
+  const request=async(url,init)=>{calls++;requestUrl=url;requestHeaders=init.headers;requestBody=JSON.parse(init.body);
     return Response.json({messages:[{id:"wamid.SYNTHETIC-outbound"}]});};
   assert.equal((await sendWhatsApp({to:"000000000000001",kind:"text",text:"Prueba",
     lastInboundAt:Date.now()},null,request)).status,"BLOCKED");
   assert.equal(calls,0,"sin capacidad explícita no se realiza ninguna llamada");
   const accepted=await sendWhatsApp(menu,{reviewed:true},request);
   assert.equal(accepted.status,"ACCEPTED");assert.equal(calls,1);
+  assert.match(requestUrl,/graph\.facebook\.com\/v27\.0\/123456\/messages$/);
+  assert.equal(Object.keys(requestHeaders).some(k=>k.toLowerCase()==="authorization"),false,
+    "el conector inyecta la credencial; no se pasa Bearer manual");
   assert.equal(requestBody.type,"interactive");assert.equal(requestBody.interactive.type,"list");
   await assert.rejects(sendWhatsApp({...menu,to:"000000000000002"},{reviewed:true},request),
     /DESTINATION_NOT_APPROVED/);

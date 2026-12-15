@@ -1,3 +1,5 @@
+import {ReplitConnectors} from "@replit/connectors-sdk";
+
 /** Two gates: explicit app approval AND explicit destination allowlist. */
 type InteractiveButton = {id:string;title:string};
 type InteractiveRow = {id:string;title:string;description?:string};
@@ -14,14 +16,22 @@ export class OutboundFailure extends Error{
     super("WHATSAPP_SEND_NOT_CONFIRMED");this.name="OutboundFailure";this.certainty=certainty;this.httpStatus=httpStatus;
   }
 }
+const connectorFetch:typeof fetch=async(input,init)=>{
+  const target=input instanceof Request?new URL(input.url):new URL(input.toString());
+  const connectors=new ReplitConnectors();
+  return connectors.proxy("whatsapp-business",`${target.pathname}${target.search}`,{
+    method:init?.method??"GET",headers:Object.fromEntries(new Headers(init?.headers).entries()),
+    body:typeof init?.body==="string"?init.body:undefined,signal:init?.signal
+  });
+};
 export async function sendWhatsApp(message:OutboundMessage,approval:{reviewed:true}|null=null,
-  request:typeof fetch=fetch) {
+  request:typeof fetch=connectorFetch) {
   if(!approval?.reviewed||process.env.WHATSAPP_OUTBOUND_APPROVED!=="true")
     return {status:"BLOCKED" as const,reason:"Salida desactivada; requiere revisión y autorización explícita"};
   const allow=(process.env.WHATSAPP_OUTBOUND_ALLOWLIST??"").split(",").map(v=>v.trim());
   if(!/^\d{8,15}$/.test(message.to)||!allow.includes(message.to))throw new Error("DESTINATION_NOT_APPROVED");
-  const token=process.env.WHATSAPP_ACCESS_TOKEN,phoneId=process.env.WHATSAPP_PHONE_NUMBER_ID;
-  if(!token||!phoneId||!/^\d+$/.test(phoneId))throw new Error("WHATSAPP_CONFIGURATION_REQUIRED");
+  const phoneId=process.env.WHATSAPP_PHONE_NUMBER_ID;
+  if(!phoneId||!/^\d+$/.test(phoneId))throw new Error("WHATSAPP_CONFIGURATION_REQUIRED");
   if(message.kind!=="template"&&(!Number.isFinite(message.lastInboundAt)||message.lastInboundAt>Date.now()||
     Date.now()-message.lastInboundAt>=24*3600000))throw new Error("APPROVED_TEMPLATE_REQUIRED");
   if(message.kind==="template"&&(!/^[a-z0-9_]+$/.test(message.name)||!/^[a-z]{2}(?:_[A-Z]{2})?$/.test(message.language)))
@@ -52,8 +62,8 @@ export async function sendWhatsApp(message:OutboundMessage,approval:{reviewed:tr
   }
   let r:Response;
   try{r=await request(`https://graph.facebook.com/v27.0/${phoneId}/messages`,{
-      method:"POST",headers:{authorization:`Bearer ${token}`,"content-type":"application/json"},
-      redirect:"error",signal:AbortSignal.timeout(10000),
+      method:"POST",headers:{"content-type":"application/json"},
+      signal:AbortSignal.timeout(10000),
       body:JSON.stringify({messaging_product:"whatsapp",to:message.to,...body})
     });}catch{throw new OutboundFailure("UNKNOWN");}
   if(!r.ok)throw new OutboundFailure(r.status===429?"RETRYABLE_REJECTED":r.status>=400&&r.status<500&&r.status!==408?

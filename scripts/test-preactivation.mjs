@@ -92,7 +92,7 @@ try{
   const broken=createCronHandler({secret:()=>cronKey,prepare:async()=>{throw new Error("synthetic-no-commit");}});
   assert.equal((await broken(cronRequest("prepare"))).status,503);
   pass("Cron autenticado: dedupe preparación, despacho bloqueado y fallo sin falso COMMIT");
-  process.env.WHATSAPP_ACCESS_TOKEN="SYNTHETIC-not-a-real-token";process.env.WHATSAPP_PHONE_NUMBER_ID="0000000000000";
+  delete process.env.WHATSAPP_ACCESS_TOKEN;process.env.WHATSAPP_PHONE_NUMBER_ID="0000000000000";
   process.env.WHATSAPP_OUTBOUND_ALLOWLIST="000000000000001";process.env.WHATSAPP_OUTBOUND_APPROVED="true";
   let graphCalls=0;
   const graph=async()=>{graphCalls++;return Response.json({messages:[{id:"synthetic"}]});};
@@ -103,7 +103,7 @@ try{
   await assert.rejects(sendWhatsApp(text,{reviewed:true},async()=>Response.json({}, {status:429})),e=>e instanceof OutboundFailure&&e.certainty==="RETRYABLE_REJECTED");
   await assert.rejects(sendWhatsApp(text,{reviewed:true},async()=>Response.json({}, {status:500})),e=>e.certainty==="UNKNOWN");
   await assert.rejects(sendWhatsApp(text,{reviewed:true},async()=>Response.json({})),e=>e.certainty==="UNKNOWN");
-  pass("Transporte Graph sustituido: OFF aun con credenciales, ventana/recibo y errores explícitos");
+  pass("Transporte WhatsApp simulado: OFF sin token local, ventana/recibo y errores explícitos");
   process.env.RH_EXPORT_SPREADSHEET_ID="1lLpgaLr3Y7-9u0p45alq3txRS42M8mQAesu3gibXpvI"; // All HTTP calls below remain mocked.
   const noPool={async connect(){throw new Error("Must not connect");}};
   await assert.rejects(exportMonth(noPool,"not-month"));

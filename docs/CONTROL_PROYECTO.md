@@ -1,10 +1,41 @@
 # Catarina RH — registro técnico para Gestión del Proyecto
 
-Fecha de corte: 20 de noviembre de 2026.
+Fecha de corte: 15 de diciembre de 2026.
 Fuente funcional: Maestro v1.2, Plano base v1.1/adenda 1.2 y Gestión del Proyecto
 del documento oficial. Este registro documenta ejecución y evidencia en el
 repositorio; **no sustituye ni modifica la aceptación o tablero de Google Drive**.
 ChatGPT/Trainmex validan, aceptan y autorizan; Replit programa y prueba.
+
+## Prueba WhatsApp con integración conectada — 15 de diciembre de 2026
+
+**CONEXIÓN LISTA / WEBHOOK DE MUESTRA 200 / RESPUESTA REAL AÚN PENDIENTE / SALIDA OFF.**
+
+- Trainmex conectó la integración WhatsApp Business de Replit. El transporte de
+  salida de la app usa `@replit/connectors-sdk`; el conector inyecta la
+  autorización, sin leer el token ni enviar un Bearer manual.
+- Una lectura GET por el conector confirmó que el ID telefónico configurado en
+  Replit corresponde al número de prueba de Meta. Esta lectura no comprobó el
+  permiso de envío, que se confirmará con una respuesta real autorizada.
+- La captura del titular confirma `messages` suscrito y el callback apunta al
+  endpoint del entorno de desarrollo. El botón **Probar** de Meta entregó un POST de
+  muestra: HTTP 200; el remitente de muestra quedó denegado y no causó operación
+  de negocio ni mensaje saliente.
+- Los intentos previos de mensaje entrante, hechos antes de seleccionar el
+  destinatario de prueba, no aparecieron en los registros del servidor de
+  desarrollo. Meta envió después una plantilla al teléfono seleccionado, pero
+  aún no se ha recibido la respuesta entrante a esa plantilla.
+- Las tres variables temporales de salida se borraron de desarrollo y se
+  confirmó que están ausentes también en producción. No se modificaron Secrets
+  de Replit, Neon, Meta ni despliegues. No hubo solicitud Graph de envío ni
+  escritura SQL.
+- Validación de código tras cambiar el transporte: `test:outbound` 6 grupos,
+  `test:preactivation` 13, `test:webhook:e2e` 6, `test:integral` 12,
+  `check` 0 errores/avisos y `build` PASS.
+- El app sigue sin publicar y las instrucciones vigentes de Meta indican que el
+  webhook de desarrollo recibe pruebas del panel, no mensajes reales. No pedir
+  otra respuesta a la plantilla todavía. Primero publicar el app y actualizar el
+  callback de Meta a la URL pública; después, con la autorización de prueba ya
+  concedida, habilitar una sola respuesta en producción y apagarla enseguida.
 
 ## Cierre de WhatsApp bidireccional — 20 de noviembre de 2026
 

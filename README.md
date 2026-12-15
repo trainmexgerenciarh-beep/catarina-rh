@@ -241,6 +241,30 @@ esquema/contexto actual de 14 tablas descrito arriba.
   La primera ida y vuelta real queda detenida hasta autorización expresa y
   confirmación del número de prueba y del destino autorizado.
 
+## Comprobación del canal de prueba — 15 de diciembre de 2026
+
+- Trainmex conectó la integración **WhatsApp Business** de Replit. El transporte
+  de la aplicación usa ahora el SDK de conectores; no necesita leer ni enviar un
+  token Bearer desde los Secrets del proyecto. El ID de teléfono configurado se
+  comprobó por lectura contra el número de prueba mostrado en Meta.
+- Meta confirmó `messages` suscrito. Su botón **Probar** entregó un POST al
+  webhook de desarrollo: HTTP 200. El remitente de muestra no estaba autorizado,
+  por lo que no creó una gestión ni recibió respuesta.
+- Los intentos de mensaje entrante anteriores a la selección del destinatario no
+  aparecieron en desarrollo. Después Meta entregó una plantilla al teléfono,
+  pero todavía no se ha respondido a esa plantilla. Los interruptores
+  temporales se retiraron y se confirmó la salida AUSENTE en desarrollo y
+  producción.
+- Se ejecutaron `test:outbound` (6 grupos), `test:preactivation` (13),
+  `test:webhook:e2e` (6), `test:integral` (12), `check` (0 errores/avisos) y
+  `build`. Sin SQL de escritura, cambios de Secrets ni publicación. La lectura
+  Meta fue solo GET; no se envió mensaje desde Catarina.
+- El envío real sigue apagado. No respondas todavía a la plantilla: el app no
+  está publicado y Meta solo ha entregado la prueba del panel al entorno de
+  desarrollo. Primero se publica y se actualiza el callback de Meta a la URL
+  pública; después se realiza una sola respuesta controlada y se vuelve a apagar.
+- [Informe de la prueba WhatsApp del 15 de diciembre](docs/HITOS/CATARINA_WHATSAPP_PRUEBA_2026-12-15.md).
+
 ## Antecedente 02-C3 — integración real controlada, webhook aún simulado entonces
 
 - [Informe, evidencia, limpieza y material para los tres apartados maestros](docs/ITERACION_02_C3.md).

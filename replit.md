@@ -32,9 +32,11 @@
 - `/demo` es ficticio/aislado; `/panel` y `/api/rh/*` requieren allowlist de
   cuentas específicas, sin admin universal. Solo roles generalista/gerente;
   Tu Voz restringido a gerente y nunca exportado al archivo común.
-- HMAC RAW/GET intactos. Transporte saliente bloqueado por defecto; ningún
-  camino actual habilita envíos. Mantenimiento solo limpia contexto vencido y
-  prepara encuestas, sin enviar. No publicar ni activar por iniciativa.
+- HMAC RAW/GET intactos. El transporte saliente usa la integración WhatsApp
+  Business y requiere `WHATSAPP_WEBHOOK_REPLY_ENABLED`,
+  `WHATSAPP_OUTBOUND_APPROVED` y allowlist exacta. Los tres controles están
+  ausentes en desarrollo y producción; no habilitar ni publicar por iniciativa.
+  Mantenimiento solo limpia contexto vencido y prepara encuestas, sin enviar.
 - Pruebas vigentes: 24 grupos SQL real con limpieza de 14 tablas, nueve grupos
   integrales, 13 preactivación, cinco auth HTTPS y ocho UI; regresiones/check/build
   PASS. La variante de
@@ -165,7 +167,7 @@
 
 ## Secrets
 
-Configura valores únicamente mediante Replit Secrets. La aplicación utiliza `DATABASE_URL`, `GEMINI_API_KEY`, `WHATSAPP_VERIFY_TOKEN` y `WHATSAPP_APP_SECRET`. No copiar valores secretos a archivos, consola, registros ni commits.
+Configura valores únicamente mediante Replit Secrets. La aplicación utiliza `DATABASE_URL`, `GEMINI_API_KEY`, `WHATSAPP_VERIFY_TOKEN`, `WHATSAPP_APP_SECRET` y `WHATSAPP_PHONE_NUMBER_ID`. El token saliente se obtiene de la integración conectada WhatsApp Business, no de un Bearer escrito en código. No copiar valores secretos a archivos, consola, registros ni commits.
 
 ## Webhook de WhatsApp
 
