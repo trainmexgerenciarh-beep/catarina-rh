@@ -16,10 +16,12 @@ ChatGPT/Trainmex validan, aceptan y autorizan; Replit programa y prueba.
 - Una lectura GET por el conector confirmó que el ID telefónico configurado en
   Replit corresponde al número de prueba de Meta. Esta lectura no comprobó el
   permiso de envío, que se confirmará con una respuesta real autorizada.
-- La captura del titular confirma `messages` suscrito y el callback apunta al
-  endpoint del entorno de desarrollo. El botón **Probar** de Meta entregó un POST de
-  muestra: HTTP 200; el remitente de muestra quedó denegado y no causó operación
-  de negocio ni mensaje saliente.
+- Meta confirmó `messages` suscrito anteriormente. La captura más reciente ya
+  muestra el callback público correcto, pero el campo de verificación está vacío
+  y aún falta **Verificar y guardar**. Meta advierte que su propia app sigue sin
+  publicar; hasta ponerla en modo Live solo recibirá pruebas del panel.
+- El botón **Probar** de Meta entregó un POST de muestra al desarrollo: HTTP 200;
+  el remitente quedó denegado y no causó operación de negocio ni mensaje saliente.
 - Los intentos previos de mensaje entrante, hechos antes de seleccionar el
   destinatario de prueba, no aparecieron en los registros del servidor de
   desarrollo. Meta envió después una plantilla al teléfono seleccionado, pero
@@ -35,10 +37,11 @@ ChatGPT/Trainmex validan, aceptan y autorizan; Replit programa y prueba.
   respondió HTTP 200; el webhook devolvió 403 ante un verify token deliberadamente
   inválido, confirmando que la ruta responde. Los cuatro Secrets requeridos están
   presentes en producción; no se leyeron sus valores.
-- La URL verificada es `https://catarina-rh.replit.app`. Actualizar en Meta el
-  callback a `https://catarina-rh.replit.app/api/whatsapp/webhook`, conservar el
-  verify token guardado en Replit Secrets y confirmar que `messages` siga
-  suscrito. No se ha recibido una entrada real ni enviado una respuesta de Catarina.
+- La URL verificada es `https://catarina-rh.replit.app`. En Meta, ingresar el
+  valor de `WHATSAPP_VERIFY_TOKEN` guardado en Replit Secrets y verificar/guardar;
+  no compartir el token en chat. Después, publicar la app de Meta en modo Live
+  para que se entreguen mensajes reales. No se ha recibido una entrada real ni
+  enviado una respuesta de Catarina.
 - Los tres controles de salida permanecen ausentes en desarrollo y producción.
   Tras verificar el callback de Meta, se habilitará solo la respuesta de prueba
   ya autorizada y se apagarán los controles inmediatamente después.

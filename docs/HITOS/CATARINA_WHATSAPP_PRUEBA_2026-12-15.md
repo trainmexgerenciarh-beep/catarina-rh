@@ -12,7 +12,9 @@ Estado: **VM publicada; callback de Meta pendiente; salida de Catarina apagada**
 - Una lectura GET por el conector confirmó que el ID telefónico configurado en
   Replit coincide con el número de prueba visible en Meta. No se expuso ningún
   identificador, token ni respuesta completa de la API.
-- La captura de Meta muestra `messages` suscrito y el callback del Replit actual.
+- La captura más reciente de Meta ya muestra el callback público correcto, pero
+  aún falta el token de verificación y **Verificar y guardar**. Meta advierte
+  que su app sigue sin publicar; en ese estado solo llegan pruebas del panel.
   El botón **Probar** entregó un POST de muestra al desarrollo: HTTP 200,
   `active: 0`, `denied: 1`, `outbound: false`. El remitente era de ejemplo; no
   produjo operación de negocio ni envío.
@@ -35,7 +37,7 @@ Estado: **VM publicada; callback de Meta pendiente; salida de Catarina apagada**
 | Conector WhatsApp Business | GET de teléfono de prueba PASS; el token no se leyó |
 | Callback desde Meta | POST de muestra firmado, HTTP 200 |
 | Remitente de muestra | Denegado; sin gestión ni envío |
-| Entrada real de WhatsApp | Pendiente; Meta aún apunta al callback de desarrollo |
+| Entrada real de WhatsApp | Pendiente; Meta app aún no está en modo Live |
 | Mensaje enviado por Catarina | Ninguno |
 | `test:outbound` | PASS, 6 grupos; solo solicitudes simuladas |
 | `test:preactivation` | PASS, 13 grupos |
@@ -47,12 +49,12 @@ Estado: **VM publicada; callback de Meta pendiente; salida de Catarina apagada**
 
 ## Siguiente paso controlado
 
-Meta todavía apunta al callback de desarrollo. Actualiza la URL a
-`https://catarina-rh.replit.app/api/whatsapp/webhook`, conserva el verify token
-guardado en Replit Secrets y confirma `messages`. No compartas ese token en chat.
-Después de que Meta confirme la configuración, se verifica una entrada real y,
-con la autorización de una respuesta ya concedida, se habilita temporalmente el
-envío para ese destino; los controles se apagan inmediatamente después. Una
+El callback ya apunta a `https://catarina-rh.replit.app/api/whatsapp/webhook`.
+Falta ingresar el valor de `WHATSAPP_VERIFY_TOKEN` guardado en Replit Secrets y
+pulsar **Verificar y guardar**; no compartirlo en chat. Después la app de Meta
+debe publicarse en modo Live para recibir entradas reales. Con el webhook
+validado, se prueba una entrada y, con la autorización ya concedida, una
+respuesta de Catarina; los controles se apagan inmediatamente después. Una
 aceptación HTTP de Meta no prueba que el teléfono haya recibido el mensaje.
 
 Si el mensaje real no llega al callback público, no se harán reintentos de

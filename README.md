@@ -264,11 +264,11 @@ esquema/contexto actual de 14 tablas descrito arriba.
   `test:webhook:e2e` (6), `test:integral` (12), `check` (0 errores/avisos) y
   `build`. Sin SQL de escritura ni cambios de Secrets. La lectura Meta fue solo
   GET; no se envió mensaje desde Catarina.
-- El envío real sigue apagado. Actualiza el callback de Meta a
-  `https://catarina-rh.replit.app/api/whatsapp/webhook` y verifica `messages`.
-  No compartas aquí el verify token: usa el ya guardado en Replit Secrets.
-  Después de que Meta confirme el callback, seguimos con una entrada real y la
-  respuesta única autorizada.
+- El envío real sigue apagado. La pantalla de Meta ya muestra el callback
+  correcto, `https://catarina-rh.replit.app/api/whatsapp/webhook`; falta poner
+  el valor de `WHATSAPP_VERIFY_TOKEN` y pulsar **Verificar y guardar**. No
+  compartas el token en chat. Meta advierte que su propia app sigue sin publicar:
+  hasta ponerla en modo Live solo llegarán pruebas del panel, no entradas reales.
 - [Informe de la prueba WhatsApp del 15 de diciembre](docs/HITOS/CATARINA_WHATSAPP_PRUEBA_2026-12-15.md).
 
 ## Antecedente 02-C3 — integración real controlada, webhook aún simulado entonces
