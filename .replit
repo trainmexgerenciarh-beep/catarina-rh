@@ -47,6 +47,7 @@ externalPort = 3000
 [userenv.development]
 
 [deployment]
-deploymentTarget = "cloudrun"
+deploymentTarget = "gce"
 run = ["npm", "start"]
 build = ["npm", "run", "build"]
+ignorePorts = false
