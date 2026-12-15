@@ -47,6 +47,6 @@ externalPort = 3000
 [userenv.development]
 
 [deployment]
-deploymentTarget = "vm"
+deploymentTarget = "cloudrun"
 run = ["npm", "start"]
 build = ["npm", "run", "build"]
